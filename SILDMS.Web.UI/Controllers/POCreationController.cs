@@ -51,7 +51,7 @@ namespace SILDMS.Web.UI.Controllers
         public async Task<dynamic> GetPoCreationClientInfo()
         {
             var CSClientList = new List<OBS_ClientReq>();
-            await Task.Run(() => pOCreationService.GetPoCreationClientInfo(out CSClientList));
+            await Task.Run(() => pOCreationService.GetPoCreationClientInfo(UserID, out CSClientList));
             var result = Json(new { CSClientList, msg = "CSClientList are loaded in the table." }, JsonRequestBehavior.AllowGet);
             result.MaxJsonLength = Int32.MaxValue;
             return result;

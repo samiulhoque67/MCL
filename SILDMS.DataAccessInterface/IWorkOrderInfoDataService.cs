@@ -10,9 +10,9 @@ namespace SILDMS.DataAccessInterface
     public interface IWorkOrderInfoDataService
     {
         List<OBS_ServicesCategory> GetServicesCategory(string action, out string errorNumber);
-        List<OBS_WOInfo> GetClientInfoList();
+        List<OBS_WOInfo> GetClientInfoList(string UserID);
         string SaveWorkOrderInfo(OBS_WOInfo woInfo, List<OBS_WOInfoItem> woInfoItem, List<OBS_WOInfoTerms> woInfoTerm);
-        List<OBS_WOInfo> GetWOInfoSearchList();
+        List<OBS_WOInfo> GetWOInfoSearchList(string UserID);
         List<OBS_WOInfoItem> GetWOInfoItemList(string ClientQutnAprvID);
         List<OBS_WOInfoTerms> GetWOInfoTermList(string WOInfoID);
         List<OBS_WOInfoItem> GetWOInfoSearchItemList(string WOInfoID);

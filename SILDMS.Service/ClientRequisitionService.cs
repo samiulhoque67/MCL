@@ -48,9 +48,9 @@ namespace SILDMS.Service
         {
             return clientInfoDataService.SaveClientRequisition(clientReq, clientReqItem, clientReqTerm);
         }
-        public ValidationResult GetClientReqSearchList(out List<OBS_ClientReq> ClientReqSearchList)
+        public ValidationResult GetClientReqSearchList(string UserID, out List<OBS_ClientReq> ClientReqSearchList)
         {
-            ClientReqSearchList = clientInfoDataService.GetClientReqSearchList();
+            ClientReqSearchList = clientInfoDataService.GetClientReqSearchList(UserID);
             return ValidationResult.Success;
         }
         public ValidationResult GetClientReqItemList(string ClientReqID, string ReqType, out List<OBS_ClientReqItem> ClientReqItemList)

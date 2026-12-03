@@ -95,7 +95,7 @@ namespace SILDMS.Web.UI.Controllers
         public async Task<dynamic> GetClientReqSearchList()
         {
             var clientReqSearchList = new List<OBS_ClientReq>();
-            await Task.Run(() => _clientInfoService.GetClientReqSearchList(out clientReqSearchList));
+            await Task.Run(() => _clientInfoService.GetClientReqSearchList(UserID, out clientReqSearchList));
             var result = Json(new { clientReqSearchList, msg = "clientReqSearchList are loaded in the table." }, JsonRequestBehavior.AllowGet);
             result.MaxJsonLength = Int32.MaxValue;
             return result;

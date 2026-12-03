@@ -44,18 +44,18 @@ namespace SILDMS.Service
             VendorReqItemList = clientInfoDataService.GetVendorReqItemListForVenQutn(VendorID, VendorReqID);
             return ValidationResult.Success;
         }
-        public ValidationResult GetShowVendorReqList(out List<OBS_VendorQutn> ClientInfoList)
+        public ValidationResult GetShowVendorReqList(string UserID, out List<OBS_VendorQutn> ClientInfoList)
         {
-            ClientInfoList = clientInfoDataService.GetShowVendorReqList();
+            ClientInfoList = clientInfoDataService.GetShowVendorReqList(UserID);
             return ValidationResult.Success;
         }
         public string SaveVendorQuotation(OBS_VendorQutn vendorQutn, List<OBS_VendorQutnItem> vendorQutnItem, List<OBS_VendorQutnTerms> vendorQutnTerm)
         {
             return clientInfoDataService.SaveVendorQuotation(vendorQutn, vendorQutnItem, vendorQutnTerm);
         }
-        public ValidationResult GetVendorQutnSearchList(out List<OBS_VendorQutn> VendorQutnSearchList)
+        public ValidationResult GetVendorQutnSearchList(string UserID, out List<OBS_VendorQutn> VendorQutnSearchList)
         {
-            VendorQutnSearchList = clientInfoDataService.GetVendorQutnSearchList();
+            VendorQutnSearchList = clientInfoDataService.GetVendorQutnSearchList(UserID);
             return ValidationResult.Success;
         }
         public ValidationResult GetVendorQutnItemList(string VendorQutnID, out List<OBS_VendorQutnItem> VendorQutnItemList)

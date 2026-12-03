@@ -63,7 +63,7 @@ namespace SILDMS.DataAccess.PoAprv
         }
 
 
-        public List<OBS_ClientReq> GetPoAprvClientInfo_Saved(out string errorNumber)
+        public List<OBS_ClientReq> GetPoAprvClientInfo_Saved(string UserID, out string errorNumber)
         {
             errorNumber = string.Empty;
             List<OBS_ClientReq> VendorInfoList = new List<OBS_ClientReq>();
@@ -72,6 +72,7 @@ namespace SILDMS.DataAccess.PoAprv
             using (DbCommand dbCommandWrapper = db.GetStoredProcCommand("OBS_GetPOAprvVendorCSClientInfo_Saved"))
             {
 
+                db.AddInParameter(dbCommandWrapper, "@UserID", SqlDbType.VarChar, UserID);
                 // Execute SP. 
                 DataSet ds = db.ExecuteDataSet(dbCommandWrapper);
                 if (ds.Tables[0].Rows.Count > 0)

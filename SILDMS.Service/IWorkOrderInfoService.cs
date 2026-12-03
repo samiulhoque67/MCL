@@ -11,9 +11,9 @@ namespace SILDMS.Service
     public interface IWorkOrderInfoService
     {
         ValidationResult GetServicesCategory(string action, out List<OBS_ServicesCategory> ownerLevelList);
-        ValidationResult GetClientInfoList(out List<OBS_WOInfo> ClientInfoSearchList);
+        ValidationResult GetClientInfoList(string UserID, out List<OBS_WOInfo> ClientInfoSearchList);
         string SaveWorkOrderInfo(OBS_WOInfo woInfo, List<OBS_WOInfoItem> woInfoItem, List<OBS_WOInfoTerms> woInfoTerm);
-        ValidationResult GetWOInfoSearchList(out List<OBS_WOInfo> WOInfoSearchList);
+        ValidationResult GetWOInfoSearchList(string UserID, out List<OBS_WOInfo> WOInfoSearchList);
         ValidationResult GetWOInfoItemList(string WOInfoID, out List<OBS_WOInfoItem> WOInfoItemList);
         ValidationResult GetWOInfoTermList(string WOInfoID, out List<OBS_WOInfoTerms> WOInfoTermList);
         ValidationResult GetWOInfoSearchItemList(string WOInfoID, out List<OBS_WOInfoItem> WOInfoItemList);

@@ -60,7 +60,7 @@ namespace SILDMS.DataAccess
             return servicesCategoryList;
         }
 
-        public List<OBS_WOInfo> GetClientInfoList()
+        public List<OBS_WOInfo> GetClientInfoList(string UserID)
         {
             string errorNumber = string.Empty;
             List<OBS_WOInfo> ClientInfoList = new List<OBS_WOInfo>();
@@ -68,6 +68,7 @@ namespace SILDMS.DataAccess
             SqlDatabase db = factory.CreateDefault() as SqlDatabase;
             using (DbCommand dbCommandWrapper = db.GetStoredProcCommand("OBS_GetClientQutnAprvDataForRevisedAndWO"))
             {
+                db.AddInParameter(dbCommandWrapper, "@UserID", SqlDbType.VarChar, UserID);
                 // Execute SP. 
                 DataSet ds = db.ExecuteDataSet(dbCommandWrapper);
                 if (ds.Tables[0].Rows.Count > 0)
@@ -305,13 +306,15 @@ namespace SILDMS.DataAccess
             return errorNumber;
         }
 
-        public List<OBS_WOInfo> GetWOInfoSearchList()
+        public List<OBS_WOInfo> GetWOInfoSearchList(string UserID)
         {
             List<OBS_WOInfo> WOInfoList = new List<OBS_WOInfo>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             SqlDatabase db = factory.CreateDefault() as SqlDatabase;
             using (DbCommand dbCommandWrapper = db.GetStoredProcCommand("OBS_GetWOInfoSearchList"))
             {
+                 db.AddInParameter(dbCommandWrapper, "@UserID", SqlDbType.VarChar, UserID);  
+
                 DataSet ds = db.ExecuteDataSet(dbCommandWrapper);
                 if (ds.Tables[0].Rows.Count > 0)
                 {

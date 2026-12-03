@@ -120,7 +120,7 @@ namespace SILDMS.DataAccess
             return VendorInfoList;
         }
 
-        public List<OBS_ClientReq> GetClientListForVendorRequisition()
+        public List<OBS_ClientReq> GetClientListForVendorRequisition(string UserID)
         {
             string errorNumber = string.Empty;
             List<OBS_ClientReq> VendorInfoList = new List<OBS_ClientReq>();
@@ -128,6 +128,7 @@ namespace SILDMS.DataAccess
             SqlDatabase db = factory.CreateDefault() as SqlDatabase;
             using (DbCommand dbCommandWrapper = db.GetStoredProcCommand("OBS_GetClientListForVendorRequisition"))
             {
+                db.AddInParameter(dbCommandWrapper, "@UserID", SqlDbType.VarChar, UserID);
                 // Execute SP. 
                 DataSet ds = db.ExecuteDataSet(dbCommandWrapper);
                 if (ds.Tables[0].Rows.Count > 0)
@@ -282,7 +283,7 @@ namespace SILDMS.DataAccess
             }
         }
 
-        public List<OBS_VendorReq> GetVendorReqSearchList()
+        public List<OBS_VendorReq> GetVendorReqSearchList(string UserID)
         {
             string errorNumber = string.Empty;
             List<OBS_VendorReq> VendorReqList = new List<OBS_VendorReq>();
@@ -290,6 +291,7 @@ namespace SILDMS.DataAccess
             SqlDatabase db = factory.CreateDefault() as SqlDatabase;
             using (DbCommand dbCommandWrapper = db.GetStoredProcCommand("OBS_GetVendorReqSearchList"))
             {
+                db.AddInParameter(dbCommandWrapper, "@UserID", SqlDbType.VarChar, UserID);
                 // Execute SP. 
                 DataSet ds = db.ExecuteDataSet(dbCommandWrapper);
                 if (ds.Tables[0].Rows.Count > 0)

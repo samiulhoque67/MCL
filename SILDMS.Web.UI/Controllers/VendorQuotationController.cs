@@ -65,7 +65,7 @@ namespace SILDMS.Web.UI.Controllers
         public async Task<dynamic> GetShowVendorReqList()
         {
             var VendorReqList = new List<OBS_VendorQutn>();
-            await Task.Run(() => _clientInfoService.GetShowVendorReqList(out VendorReqList));
+            await Task.Run(() => _clientInfoService.GetShowVendorReqList(UserID, out VendorReqList));
             var result = Json(new { VendorReqList, msg = "Client Info List are loaded in the table." }, JsonRequestBehavior.AllowGet);
             result.MaxJsonLength = Int32.MaxValue;
             return result;
@@ -107,7 +107,7 @@ namespace SILDMS.Web.UI.Controllers
         public async Task<dynamic> GetVendorQutnSearchList()
         {
             var vendorQutnSearchList = new List<OBS_VendorQutn>();
-            await Task.Run(() => _clientInfoService.GetVendorQutnSearchList(out vendorQutnSearchList));
+            await Task.Run(() => _clientInfoService.GetVendorQutnSearchList(UserID, out vendorQutnSearchList));
             var result = Json(new { vendorQutnSearchList, msg = "vendorQutnSearchList are loaded in the table." }, JsonRequestBehavior.AllowGet);
             result.MaxJsonLength = Int32.MaxValue;
             return result;

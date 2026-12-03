@@ -32,6 +32,7 @@ namespace SILDMS.DataAccess.QuotationToClientService
             var db = factory.CreateDefault() as SqlDatabase;
             using (var dbCommandWrapper = db.GetStoredProcCommand("OBS_GetAvailableClientInfo"))
             {
+                db.AddInParameter(dbCommandWrapper, "@UserId", SqlDbType.NVarChar, UserId);
                 db.AddInParameter(dbCommandWrapper, "@page", SqlDbType.Int, page);
                 db.AddInParameter(dbCommandWrapper, "@itemsPerPage", SqlDbType.Int, itemsPerPage);
                 db.AddInParameter(dbCommandWrapper, "@sortBy", SqlDbType.NVarChar, sortBy);

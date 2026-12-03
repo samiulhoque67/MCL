@@ -38,18 +38,18 @@ namespace SILDMS.Service
             }
             return ValidationResult.Success;
         }
-        public ValidationResult GetClientInfoList(out List<OBS_WOInfo> ClientInfoList)
+        public ValidationResult GetClientInfoList(string UserID, out List<OBS_WOInfo> ClientInfoList)
         {
-            ClientInfoList = clientInfoDataService.GetClientInfoList();
+            ClientInfoList = clientInfoDataService.GetClientInfoList(UserID);
             return ValidationResult.Success;
         }
         public string SaveWorkOrderInfo(OBS_WOInfo woInfo, List<OBS_WOInfoItem> woInfoItem, List<OBS_WOInfoTerms> woInfoTerm)
         {
             return clientInfoDataService.SaveWorkOrderInfo(woInfo, woInfoItem, woInfoTerm);
         }
-        public ValidationResult GetWOInfoSearchList(out List<OBS_WOInfo> WOInfoSearchList)
+        public ValidationResult GetWOInfoSearchList(string UserID, out List<OBS_WOInfo> WOInfoSearchList)
         {
-            WOInfoSearchList = clientInfoDataService.GetWOInfoSearchList();
+            WOInfoSearchList = clientInfoDataService.GetWOInfoSearchList(UserID);
             return ValidationResult.Success;
         }
         public ValidationResult GetWOInfoItemList(string ClientQutnAprvID, out List<OBS_WOInfoItem> WOInfoItemList)

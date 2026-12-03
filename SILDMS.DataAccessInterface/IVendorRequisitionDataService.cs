@@ -13,9 +13,9 @@ namespace SILDMS.DataAccessInterface
         List<OBS_ServicesCategory> GetServicesCategory(string action, out string errorNumber);
         List<OBS_VendorAndAddressInfo> GetVendorInfoList();
         List<OBS_ClientReq> GetClientReqInfoList();
-        List<OBS_ClientReq> GetClientListForVendorRequisition();
+        List<OBS_ClientReq> GetClientListForVendorRequisition(string UserID);
         string SaveVendorRequisition(OBS_VendorReq clientReq, List<OBS_VendorReqItem> clientReqItem, List<OBS_VendorReqTerms> clientReqTerm, List<OBS_VendorReqItemWise> vendorReqItemWise);
-        List<OBS_VendorReq> GetVendorReqSearchList();
+        List<OBS_VendorReq> GetVendorReqSearchList(string UserID);
         DataSet rptRequisitionToVendorReport(string VendorReqID, string action);
         List<OBS_VendorInfo> GetVendorWiseItemList(string ServiceCategoryID);
         List<OBS_VendorReqItem> GetVendorReqItemList(string VendorReqID);

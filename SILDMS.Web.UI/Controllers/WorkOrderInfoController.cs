@@ -56,7 +56,7 @@ namespace SILDMS.Web.UI.Controllers
         public async Task<dynamic> GetClientInfoList()
         {
             var ClientInfoList = new List<OBS_WOInfo>();
-            await Task.Run(() => _clientInfoService.GetClientInfoList(out ClientInfoList));
+            await Task.Run(() => _clientInfoService.GetClientInfoList(UserID, out ClientInfoList));
             var result = Json(new { ClientInfoList, msg = "Client Info List are loaded in the table." }, JsonRequestBehavior.AllowGet);
             result.MaxJsonLength = Int32.MaxValue;
             return result;
@@ -101,7 +101,7 @@ namespace SILDMS.Web.UI.Controllers
         public async Task<dynamic> GetWOInfoSearchList()
         {
             var woInfoSearchList = new List<OBS_WOInfo>();
-            await Task.Run(() => _clientInfoService.GetWOInfoSearchList(out woInfoSearchList));
+            await Task.Run(() => _clientInfoService.GetWOInfoSearchList(UserID, out woInfoSearchList));
             var result = Json(new { woInfoSearchList, msg = "woInfoSearchList are loaded in the table." }, JsonRequestBehavior.AllowGet);
             result.MaxJsonLength = Int32.MaxValue;
             return result;

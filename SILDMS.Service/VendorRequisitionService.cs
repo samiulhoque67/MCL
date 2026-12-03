@@ -49,9 +49,9 @@ namespace SILDMS.Service
             VendorInfoList = clientInfoDataService.GetClientReqInfoList();
             return ValidationResult.Success;
         }
-        public ValidationResult GetClientListForVendorRequisition(out List<OBS_ClientReq> VendorInfoList)
+        public ValidationResult GetClientListForVendorRequisition(string UserID, out List<OBS_ClientReq> VendorInfoList)
         {
-            VendorInfoList = clientInfoDataService.GetClientListForVendorRequisition();
+            VendorInfoList = clientInfoDataService.GetClientListForVendorRequisition(UserID);
             return ValidationResult.Success;
         }
         public string SaveVendorRequisition(OBS_VendorReq clientReq, List<OBS_VendorReqItem> clientReqItem, List<OBS_VendorReqTerms> clientReqTerm, List<OBS_VendorReqItemWise> vendorReqItemWise)
@@ -64,9 +64,9 @@ namespace SILDMS.Service
            
             return ValidationResult.Success;
         }
-        public ValidationResult GetVendorReqSearchList(out List<OBS_VendorReq> VendorReqSearchList)
+        public ValidationResult GetVendorReqSearchList(string UserID, out List<OBS_VendorReq> VendorReqSearchList)
         {
-            VendorReqSearchList = clientInfoDataService.GetVendorReqSearchList();
+            VendorReqSearchList = clientInfoDataService.GetVendorReqSearchList(UserID);
             return ValidationResult.Success;
         }
 

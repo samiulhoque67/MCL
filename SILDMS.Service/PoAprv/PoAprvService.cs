@@ -31,9 +31,9 @@ namespace SILDMS.Service.PoAprv
             }
             return ValidationResult.Success;
         }
-        public ValidationResult GetPoAprvClientInfo_Saved( out List<OBS_ClientReq> cSClientList)
+        public ValidationResult GetPoAprvClientInfo_Saved(string UserID, out List<OBS_ClientReq> cSClientList)
         {
-            cSClientList = poAprvData.GetPoAprvClientInfo_Saved( out errorNumber);
+            cSClientList = poAprvData.GetPoAprvClientInfo_Saved(UserID, out errorNumber);
             if (errorNumber.Length > 0)
             {
                 return new ValidationResult(errorNumber, localizationService.GetResource(errorNumber));

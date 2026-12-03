@@ -181,7 +181,7 @@ namespace SILDMS.DataAccess
             return errorNumber;
         }
 
-        public List<OBS_ClientReq> GetClientReqSearchList()
+        public List<OBS_ClientReq> GetClientReqSearchList(string UserID)
         {
             string errorNumber = string.Empty;
             List<OBS_ClientReq> ClientReqList = new List<OBS_ClientReq>();
@@ -189,7 +189,8 @@ namespace SILDMS.DataAccess
             SqlDatabase db = factory.CreateDefault() as SqlDatabase;
             using (DbCommand dbCommandWrapper = db.GetStoredProcCommand("OBS_GetClientReqSearchList"))
             {
-                // Execute SP. 
+
+                db.AddInParameter(dbCommandWrapper, "@UserID", SqlDbType.VarChar, UserID);
                 DataSet ds = db.ExecuteDataSet(dbCommandWrapper);
                 if (ds.Tables[0].Rows.Count > 0)
                 {

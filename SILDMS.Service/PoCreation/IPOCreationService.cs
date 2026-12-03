@@ -11,7 +11,7 @@ namespace SILDMS.Service.PoCreation
 {
     public interface IPOCreationService
     {
-        ValidationResult GetPoCreationClientInfo(out List<OBS_ClientReq> cSClientList);
+        ValidationResult GetPoCreationClientInfo(string userID, out List<OBS_ClientReq> cSClientList);
         ValidationResult GetPOCreationDashBordData(string userID, out List<OBS_VendorCSRecmItem> result);
         ValidationResult GetVendorPOInfoTermList(string vendorID, string ClientReqID, string WIInfoID, out List<OBS_VendorCSRecmTerms> vendorCSInfoTermList);
         ValidationResult GetVendorPOQuotationItem(string vendorID, string ClientReqID,string WIInfoID, out List<OBS_VendorCSRecmItem> cSVendorList);

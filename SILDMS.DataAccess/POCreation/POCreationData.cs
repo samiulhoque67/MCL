@@ -54,7 +54,7 @@ namespace SILDMS.DataAccess.POCreation
 
 
 
-        public List<OBS_ClientReq> GetPoCreationClientInfo(out string errorNumber)
+        public List<OBS_ClientReq> GetPoCreationClientInfo(string userID, out string errorNumber)
         {
             errorNumber = string.Empty;
             List<OBS_ClientReq> VendorInfoList = new List<OBS_ClientReq>();
@@ -62,7 +62,7 @@ namespace SILDMS.DataAccess.POCreation
             SqlDatabase db = factory.CreateDefault() as SqlDatabase;
             using (DbCommand dbCommandWrapper = db.GetStoredProcCommand("OBS_GetClientRequest"))
             {
-
+                db.AddInParameter(dbCommandWrapper, "@UserID", SqlDbType.VarChar, userID);
                 // Execute SP. 
                 DataSet ds = db.ExecuteDataSet(dbCommandWrapper);
                 if (ds.Tables[0].Rows.Count > 0)

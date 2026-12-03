@@ -24,9 +24,9 @@ namespace SILDMS.Service.PoCreation
             this.localizationService = localizationService;
         }
 
-        public ValidationResult GetPoCreationClientInfo(out List<OBS_ClientReq> cSClientList)
+        public ValidationResult GetPoCreationClientInfo(string userID, out List<OBS_ClientReq> cSClientList)
         {
-            cSClientList = _pOCreationData.GetPoCreationClientInfo(out errorNumber);
+            cSClientList = _pOCreationData.GetPoCreationClientInfo(userID, out errorNumber);
             if (errorNumber.Length > 0)
             {
                 return new ValidationResult(errorNumber, localizationService.GetResource(errorNumber));

@@ -10,7 +10,7 @@ namespace SILDMS.DataAccess.POCreation
 {
     public interface IPOCreationData
     {
-        List<OBS_ClientReq> GetPoCreationClientInfo(out string errorNumber);
+        List<OBS_ClientReq> GetPoCreationClientInfo(string userID, out string errorNumber);
         List<OBS_VendorCSRecmItem> GetPOCreationDashBordData(string userID, out string errorNumber);
         List<OBS_VendorCSRecmTerms> GetVendorPOInfoTermList(string vendorID, string ClientReqID, string WIInfoID, out string errorNumber);
         List<OBS_VendorCSRecmItem> GetVendorPOQuotationItem(string vendorID, string ClientReqID, string WIInfoID, out string errorNumber);
