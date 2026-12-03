@@ -38,6 +38,7 @@ namespace SILDMS.Model
         public string Amt { get; set; } 
         public string VatPerc { get; set; }
         public string VatAmt { get; set; }
+        public string OtherChrgAmt { get; set; }
         public string TolAmt { get; set; }
         public string SetOn { get; set; }
         public string SetBy { get; set; }

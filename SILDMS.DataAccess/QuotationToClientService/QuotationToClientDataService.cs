@@ -380,6 +380,7 @@ namespace SILDMS.DataAccess.QuotationToClientService
             detailDataTable.Columns.Add("QutnAmt", typeof(string));
             detailDataTable.Columns.Add("ASFPerc", typeof(string));
             detailDataTable.Columns.Add("ASFAmt", typeof(string));
+            detailDataTable.Columns.Add("OtherChrgAmt", typeof(string));
             detailDataTable.Columns.Add("VatPerc", typeof(string));
             detailDataTable.Columns.Add("VatAmt", typeof(string));
             detailDataTable.Columns.Add("TolAmt", typeof(string));
@@ -407,6 +408,7 @@ namespace SILDMS.DataAccess.QuotationToClientService
                     r["QutnAmt"] = NullIfNullString(d.QutnAmt);
                     r["ASFPerc"] = NullIfNullString(d.ASFPerc);
                     r["ASFAmt"] = NullIfNullString(d.ASFAmt);
+                    r["OtherChrgAmt"] = NullIfNullString(d.OtherChrgAmt);
                     r["VatPerc"] = NullIfNullString(d.VatPerc);
                     r["VatAmt"] = NullIfNullString(d.VatAmt);
                     r["TolAmt"] = NullIfNullString(d.TolAmt);

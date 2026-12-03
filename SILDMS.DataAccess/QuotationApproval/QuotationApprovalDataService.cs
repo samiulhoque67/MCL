@@ -269,6 +269,7 @@ namespace SILDMS.DataAccess.QuotationApproval
                         /* QutnAmt = reader.GetString("QutnAmt"),*/
                         ASFPerc = reader.GetString("ASFPerc"),
                         ASFAmt = reader.GetString("ASFAmt"),
+                        OtherChrgAmt = reader.GetString("OtherChrgAmt"),
 
                         ClientQutnAmt = reader.GetString("ClientQutnAmt"),
                         VatPerc = reader.GetString("VatPerc"),
@@ -332,6 +333,7 @@ namespace SILDMS.DataAccess.QuotationApproval
                         /* QutnAmt = reader.GetString("QutnAmt"),*/
                         ASFPerc = reader.GetString("ASFPerc"),
                         ASFAmt = reader.GetString("ASFAmt"),
+                        OtherChrgAmt = reader.GetString("OtherChrgAmt"),
 
                         ClientQutnAmt = reader.GetString("ClientQutnAmt"),
                         VatPerc = reader.GetString("VatPerc"),
@@ -407,6 +409,7 @@ namespace SILDMS.DataAccess.QuotationApproval
             detailDataTable.Columns.Add("QutnAmt", typeof(string));
             detailDataTable.Columns.Add("ASFPerc", typeof(string));
             detailDataTable.Columns.Add("ASFAmt", typeof(string));
+            detailDataTable.Columns.Add("OtherChrgAmt", typeof(string));
             detailDataTable.Columns.Add("VatPerc", typeof(string));
             detailDataTable.Columns.Add("VatAmt", typeof(string));
             detailDataTable.Columns.Add("TolAmt", typeof(string));
@@ -436,6 +439,7 @@ namespace SILDMS.DataAccess.QuotationApproval
                     objDataRow["QutnAmt"] = string.IsNullOrEmpty(item.QutnAmt) ? DBNull.Value : (object)item.QutnAmt;
                     objDataRow["ASFPerc"] = string.IsNullOrEmpty(item.ASFPerc) ? DBNull.Value : (object)item.ASFPerc;
                     objDataRow["ASFAmt"] = string.IsNullOrEmpty(item.ASFAmt) ? DBNull.Value : (object)item.ASFAmt;
+                    objDataRow["OtherChrgAmt"] = string.IsNullOrEmpty(item.OtherChrgAmt) ? DBNull.Value : (object)item.OtherChrgAmt;
 
                     objDataRow["VatPerc"] = string.IsNullOrEmpty(item.VatPerc) ? DBNull.Value : (object)item.VatPerc;
                     objDataRow["VatAmt"] = string.IsNullOrEmpty(item.VatAmt) ? DBNull.Value : (object)item.VatAmt;

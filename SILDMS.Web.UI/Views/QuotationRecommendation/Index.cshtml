@@ -230,7 +230,7 @@
                    class="table table-condensed table-bordered table-striped table-hover pnlView">
                 <thead>
                     <tr style="font-size: 15px;">
-                        <th colspan="18" style="text-align: left; color: black; font-weight: 100; font-family: math; background: #ffffff; border: 1px solid #3003eb">
+                        <th colspan="19" style="text-align: left; color: black; font-weight: 100; font-family: math; background: #ffffff; border: 1px solid #3003eb">
                             Item and Service List
                         </th>
                     </tr>
@@ -242,15 +242,16 @@
                         <th style="text-align: left;">Delivery Date</th>
                         <th style="text-align: left;">Req Unit</th>
                         <th style="text-align: left;">Quoted Qty</th>
-                        <th style="text-align: left;" ng-hide="pagefunction === 'viewmode'">C. Quoted Unit Price (without vat)</th>
+                        <th class="hidden" style="text-align: left;" ng-hide="pagefunction === 'viewmode'">C. Quoted Unit Price (without vat)</th>
                         <th style="text-align: left;">Recom Quoted Unit Price</th>
-                        <th style="text-align: left;" ng-hide="pagefunction === 'viewmode'">C.Quoted Amount (without vat)</th>
+                        <th  class="hidden" style="text-align: left;" ng-hide="pagefunction === 'viewmode'">C.Quoted Amount (without vat)</th>
                         <th style="text-align: left;">Recom Quoted Amount</th>
                         <th style="text-align: left;">ASF (%)</th>
                         <th style="text-align: left;">ASF Amount</th>
+                        <th style="text-align: left;">Other Charges</th>   <!-- NEW -->
                         <th style="text-align: left;">Vat (%)</th>
                         <th style="text-align: left;">Vat Amount</th>
-                        <th style="text-align: left;" ng-hide="pagefunction === 'viewmode'">Total C.Quoted Amount (with vat)</th>
+                        <th  class="hidden" style="text-align: left;" ng-hide="pagefunction === 'viewmode'">Total C.Quoted Amount (with vat)</th>
                         <th style="text-align: left;">Recom Total Amount (with vat)</th>
                         <th style="text-align: left;">Vendor</th>
                     </tr>
@@ -265,7 +266,7 @@
                         <td style="width: 5%;">{{ row.ReqUnit }}</td>
                         <td style="width: 6%; text-align: right">{{ row.QutnQnty }}</td>
 
-                        <td style="width: 6%; text-align: right" ng-hide="pagefunction === 'viewmode'">{{ row.QutnPrice }}</td>
+                        <td class="hidden" style="width: 6%; text-align: right" ng-hide="pagefunction === 'viewmode'">{{ row.QutnPrice }}</td>
                         <td style="width: 6%;">
                             <input class="form-control" style="width: 100%; height: 18px; font-size: 10px;" type="number"
                                    ng-model="row.givenQutnPrice"
@@ -274,7 +275,7 @@
                                    ng-readonly="pagefunction === 'viewmode'"
                                    ng-blur="validateInput('givenQutnPrice', row)" />
                         </td>
-                        <td style="width: 6%; text-align: right" ng-hide="pagefunction === 'viewmode'">{{ row.ClientQutnAmt }}</td>
+                        <td class="hidden" style="width: 6%; text-align: right" ng-hide="pagefunction === 'viewmode'">{{ row.ClientQutnAmt }}</td>
                         <td style="width: 6%; text-align: right; color: #126e0f;">{{ row.givenQutnAmt }}</td>
                         <td style="width: 6%;">
                             <input class="form-control" style="width: 100%; height: 18px; font-size: 10px;" type="text"
@@ -286,6 +287,14 @@
                         </td>
                         <td style="width: 6%; text-align: right;">{{ row.TotGivenASFAmt | number:3 }}</td>
                         <td style="width: 6%;">
+                            <input class="form-control" style="width: 100%; height: 18px; font-size: 10px; text-align: right" type="text"
+                                   ng-model="row.OtherChrgAmt"
+                                   ng-focus="storeOriginalValue(row, 'OtherChrgAmt')"
+                                   ng-change="askConfirmChange(row, 'OtherChrgAmt')"
+                                   ng-readonly="pagefunction === 'viewmode'"
+                                   ng-blur="validateOtherCharge(row)" />
+                        </td>
+                        <td style="width: 6%;">
                             <input class="form-control" style="width: 100%; height: 18px; font-size: 10px;" type="text"
                                    ng-model="row.GivenVatPerc"
                                    ng-focus="storeOriginalValue(row, 'GivenVatPerc')"
@@ -294,7 +303,7 @@
                                    ng-blur="validateInput('GivenVatPerc', row)" />
                         </td>
                         <td style="width: 6%; text-align: right">{{ row.TotGivenVatAmt | number:3 }}</td>
-                        <td style="width: 6%; text-align: right" ng-hide="pagefunction === 'viewmode'">{{ row.TolAmt }}</td>
+                        <td class="hidden" style="width: 6%; text-align: right" ng-hide="pagefunction === 'viewmode'">{{ row.TolAmt }}</td>
                         <td style="width: 6%; color: #126e0f; text-align: right">{{ row.givenTolAmt }}</td>
                         <td style="width: 3%; text-align: center;">
                             <button type="button" class="button-detail" ng-click="detailVendorCS(row)" title="Show vendor detail">
@@ -827,6 +836,7 @@
                 MclPrice: row.givenQutnPrice,
                 ASFPerc: row.ASFPerc,
                 ASFAmt: row.TotGivenASFAmt,
+                OtherChrgAmt: parseFloat(row.OtherChrgAmt) || 0,
                 VatPerc: row.GivenVatPerc,
                 VatAmt: row.TotGivenVatAmt,
                 TolAmt: row.givenTolAmt
@@ -836,6 +846,7 @@
                 existing.MclPrice = row.givenQutnPrice;
                 existing.ASFPerc = row.ASFPerc;
                 existing.ASFAmt = row.TotGivenASFAmt;
+                existing.OtherChrgAmt = parseFloat(row.OtherChrgAmt) || 0; 
                 existing.VatPerc = row.GivenVatPerc;
                 existing.VatAmt = row.TotGivenVatAmt;
                 existing.TolAmt = row.givenTolAmt;
@@ -849,22 +860,35 @@
             row.givenQutnPrice = row.QutnPrice || 0;
             row.GivenVatPerc = row.VatPerc || 0;
             row.ASFPerc = row.ASFPerc || 0;
+            row.OtherChrgAmt = (parseFloat(row.OtherChrgAmt) || 0).toFixed(2);   // NEW
             $scope.calculateRowFields(row);
         };
 
         $scope.calculateRowFields = function (row) {
             row.givenQutnPrice = parseFloat(row.givenQutnPrice) || 0;
+            var otherChrg = parseFloat(row.OtherChrgAmt) || 0;                    // NEW
+
             row.givenQutnAmt = Math.round((row.givenQutnPrice * row.QutnQnty) * 100) / 100;
             row.TotGivenASFAmt = Math.round((row.givenQutnAmt * (row.ASFPerc / 100)) * 100) / 100;
-            var basePlusASF = row.givenQutnAmt + row.TotGivenASFAmt;
-            row.TotGivenVatAmt = Math.round((basePlusASF * (row.GivenVatPerc / 100)) * 100) / 100;
-            row.givenTolAmt = Math.round((row.givenQutnAmt + row.TotGivenASFAmt + row.TotGivenVatAmt) * 100) / 100;
+
+            // VAT base = Quotation Amt + ASF Amt + Other Charges
+            var vatBase = row.givenQutnAmt + row.TotGivenASFAmt + otherChrg;        // CHANGED
+            row.TotGivenVatAmt = Math.round((vatBase * (row.GivenVatPerc / 100)) * 100) / 100;
+            row.givenTolAmt = Math.round((vatBase + row.TotGivenVatAmt) * 100) / 100;  // CHANGED
             $scope.selectEntity(row);
         };
 
         $scope.validateInput = function (field, row) {
             var re = /^[0-9]*\.?[0-9]*$/;
             if (!re.test(row[field]) || row[field] === '') row[field] = 0;
+            $scope.calculateRowFields(row);
+        };
+
+        $scope.validateOtherCharge = function (row) {
+            var re = /^[0-9]*\.?[0-9]*$/;
+            var v = String(row.OtherChrgAmt).trim();
+            if (!re.test(v) || v === '' || v === '.') v = 0;
+            row.OtherChrgAmt = (parseFloat(v) || 0).toFixed(2);
             $scope.calculateRowFields(row);
         };
 

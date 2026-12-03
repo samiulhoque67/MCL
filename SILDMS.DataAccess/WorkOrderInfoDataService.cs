@@ -133,6 +133,7 @@ namespace SILDMS.DataAccess
 
                         ASFPerc = reader.GetString("ASFPerc"),
                         ASFAmt = reader.GetString("ASFAmt"),
+                        OtherChrgAmt = reader.GetString("OtherChrgAmt"),
 
                         VatPerc = reader.GetString("VatPerc"),
                         VatAmt = reader.GetString("VatAmt"),
@@ -198,6 +199,7 @@ namespace SILDMS.DataAccess
             dtReqItem.Columns.Add("TotGivenASFAmt");
             dtReqItem.Columns.Add("VatPerc");
             dtReqItem.Columns.Add("VatAmt");
+            dtReqItem.Columns.Add("OtherChrgAmt");
             dtReqItem.Columns.Add("TolAmt");
             dtReqItem.Columns.Add("ClientQutnAprvItemID");
             foreach (var item in woInfoItem)
@@ -224,8 +226,9 @@ namespace SILDMS.DataAccess
                 objDataRow[17] = item.TotGivenASFAmt;
                 objDataRow[18] = item.VatPerc;
                 objDataRow[19] = item.VatAmt;
-                objDataRow[20] = item.TolAmt;
-                objDataRow[21] = item.ClientQutnAprvItemID;
+                objDataRow[20] = item.OtherChrgAmt;
+                objDataRow[21] = item.TolAmt;
+                objDataRow[22] = item.ClientQutnAprvItemID;
                 dtReqItem.Rows.Add(objDataRow);
             }
 
@@ -376,6 +379,7 @@ namespace SILDMS.DataAccess
                         VatAmt = reader.GetString("VatAmt"),
                         TolAmt = reader.GetString("TolAmt"),
                         ASFPerc = reader.GetString("ASFPerc"),
+                        OtherChrgAmt = reader.GetString("OtherChrgAmt"),
                         TotGivenASFAmt = reader.GetToDecimal("TotGivenASFAmt")
                     }).ToList();
                 }

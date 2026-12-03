@@ -202,6 +202,7 @@ namespace SILDMS.DataAccess.QuotationRecommendation
                         QutnAmt = reader.GetString("QutnAmt"),
                         ASFPerc = reader.GetString("ASFPerc"),
                         ASFAmt = reader.GetString("ASFAmt"),
+                        OtherChrgAmt = reader.GetString("OtherChrgAmt"),
                         ClientQutnAmt = reader.GetString("ClientQutnAmt"),
                         VatPerc = reader.GetString("VatPerc"),
                         VatAmt = reader.GetString("VatAmt"),
@@ -277,6 +278,7 @@ namespace SILDMS.DataAccess.QuotationRecommendation
             detailDataTable.Columns.Add("QutnAmt", typeof(string));
             detailDataTable.Columns.Add("ASFPerc", typeof(string));
             detailDataTable.Columns.Add("ASFAmt", typeof(string));
+            detailDataTable.Columns.Add("OtherChrgAmt", typeof(string));
             detailDataTable.Columns.Add("VatPerc", typeof(string));
             detailDataTable.Columns.Add("VatAmt", typeof(string));
             detailDataTable.Columns.Add("TolAmt", typeof(string));
@@ -306,6 +308,7 @@ namespace SILDMS.DataAccess.QuotationRecommendation
                     objDataRow["QutnAmt"] = string.IsNullOrEmpty(item.QutnAmt) ? DBNull.Value : (object)item.QutnAmt;
                     objDataRow["ASFPerc"] = string.IsNullOrEmpty(item.ASFPerc) ? DBNull.Value : (object)item.ASFPerc;
                     objDataRow["ASFAmt"] = string.IsNullOrEmpty(item.ASFAmt) ? DBNull.Value : (object)item.ASFAmt;
+                    objDataRow["OtherChrgAmt"] = string.IsNullOrEmpty(item.OtherChrgAmt) ? DBNull.Value : (object)item.OtherChrgAmt;
                     objDataRow["VatPerc"] = string.IsNullOrEmpty(item.VatPerc) ? DBNull.Value : (object)item.VatPerc;
                     objDataRow["VatAmt"] = string.IsNullOrEmpty(item.VatAmt) ? DBNull.Value : (object)item.VatAmt;
                     objDataRow["TolAmt"] = string.IsNullOrEmpty(item.TolAmt) ? DBNull.Value : (object)item.TolAmt;

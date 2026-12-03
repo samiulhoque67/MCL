@@ -218,6 +218,7 @@ namespace SILDMS.Web.UI.Controllers
                         AprvAmt = r["AprvAmt"]?.ToString(),
                         ASFPerc = r["ASFPerc"]?.ToString(),
                         ASFAmt = r["ASFAmt"]?.ToString(),
+                        OtherChrgAmt = r["OtherChrgAmt"]?.ToString(),
                         VatPerc = r["VatPerc"]?.ToString(),
                         VatAmt = r["VatAmt"]?.ToString(),
                         TolAmt = r["TolAmt"]?.ToString()

@@ -491,7 +491,7 @@
 
                         <th>ASF (%)</th>
                         <th>ASF Amount</th>
-
+                        <th>Other Charges</th>   <!-- NEW -->
                         <th>VAT (%)</th>
                         <th>VAT Amount</th>
                         <th>Total Amount</th>
@@ -516,16 +516,16 @@
 
                         <!-- Quotation Quantity -->
                         <!--<td class="text-right">
-                            {{row.QutnQnty | number:2}}
-                        </td>-->
+        {{row.QutnQnty | number:2}}
+    </td>-->
                         <!-- Quotation Price -->
                         <!--<td class="text-right">
-                            {{row.QutnPrice | number:2}}
-                        </td>-->
+        {{row.QutnPrice | number:2}}
+    </td>-->
                         <!-- Quotation Amount -->
                         <!--<td class="text-right">
-                            {{row.QutnAmt | number:2}}
-                        </td>-->
+        {{row.QutnAmt | number:2}}
+    </td>-->
                         <!-- ================= WO FIELDS ================= -->
                         <!-- WO Quantity -->
                         <td>
@@ -580,6 +580,10 @@
                         <!-- ASF Amount -->
                         <td class="text-right">
                             {{row.TotGivenASFAmt | number:2}}
+                        </td>
+
+                        <td class="text-right">
+                            {{row.OtherChrgAmt | number:2}}
                         </td>
 
                         <!-- VAT % -->
@@ -886,6 +890,7 @@
                             <th style="border:1px solid #555;padding:6px 8px;text-align:center;">Amount</th>
                             <th style="border:1px solid #555;padding:6px 8px;text-align:center;">ASF (%)</th>
                             <th style="border:1px solid #555;padding:6px 8px;text-align:center;">ASF Amount</th>
+                            <th style="border:1px solid #555;padding:6px 8px;text-align:center;">Other Charges</th>   <!-- NEW -->
                             <th style="border:1px solid #555;padding:6px 8px;text-align:center;">Vat (%)</th>
                             <th style="border:1px solid #555;padding:6px 8px;text-align:center;">Vat Amount</th>
                             <th style="border:1px solid #555;padding:6px 8px;text-align:center;">Total Amount</th>
@@ -903,6 +908,9 @@
                             <td style="border:1px solid #555;padding:6px 8px;text-align:right;">{{row.WOAmt | number:2}}</td>
                             <td style="border:1px solid #555;padding:6px 8px;text-align:right;">{{row.ASFPerc | number:2}}</td>
                             <td style="border:1px solid #555;padding:6px 8px;text-align:right;">{{row.TotGivenASFAmt | number:2}}</td>
+                            <td style="border:1px solid #555;padding:6px 8px;text-align:right;">
+                                {{ (row.OtherChrgAmt > 0) ? (row.OtherChrgAmt | number:2) : '-' }}
+                            </td>
                             <td style="border:1px solid #555;padding:6px 8px;text-align:right;">{{row.VatPerc | number:2}}</td>
                             <td style="border:1px solid #555;padding:6px 8px;text-align:right;">{{row.VatAmt | number:2}}</td>
                             <td style="border:1px solid #555;padding:6px 8px;text-align:right;">{{row.TolAmt | number:2}}</td>
@@ -910,7 +918,7 @@
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colspan="9" style="border:1px solid #555;padding:6px 8px;text-align:right;font-weight:bold;">Total</td>
+                            <td colspan="10" style="border:1px solid #555;padding:6px 8px;text-align:right;font-weight:bold;">Total</td>
                             <td style="border:1px solid #555;padding:6px 8px;text-align:right;font-weight:bold;">{{PoPrintGrandTotal | number:2}}</td>
                         </tr>
                     </tfoot>
@@ -1144,37 +1152,21 @@
             /* ── WO price calc ── */
             /* ── WO Calculation ── */
             $scope.checkWOPrice = function (row) {
-
                 row.WOQnty = parseFloat(row.WOQnty) || 0;
                 row.WOPrice = parseFloat(row.WOPrice) || 0;
                 row.ASFPerc = parseFloat(row.ASFPerc) || 0;
                 row.VatPerc = parseFloat(row.VatPerc) || 0;
+                row.OtherChrgAmt = parseFloat(row.OtherChrgAmt) || 0;        // NEW
 
-                // 1. Base Amount
-                row.WOAmt =
-                    row.WOPrice * row.WOQnty;
+                row.WOAmt = row.WOPrice * row.WOQnty;
+                row.TotGivenASFAmt = row.WOAmt * (row.ASFPerc / 100);
 
-                // 2. ASF Amount
-                row.TotGivenASFAmt =
-                    row.WOAmt * (row.ASFPerc / 100);
+                // VAT base = WO Amt + ASF Amt + Other Charges
+                var vatBase = row.WOAmt + row.TotGivenASFAmt + row.OtherChrgAmt;   // CHANGED
+                row.VatAmt = vatBase * (row.VatPerc / 100);
+                row.TolAmt = vatBase + row.VatAmt;                                 // CHANGED
 
-                // 3. VAT on Base + ASF
-                var basePlusASF =
-                    row.WOAmt + row.TotGivenASFAmt;
-
-                row.VatAmt =
-                    basePlusASF * (row.VatPerc / 100);
-
-                // 4. Total
-                row.TolAmt =
-                    row.WOAmt +
-                    row.TotGivenASFAmt +
-                    row.VatAmt;
-
-                // Update selected item
                 $scope.syncSelectedWoItem(row);
-
-                // Update overall WO amount
                 $scope.recalcWOTotal();
             };
 
@@ -1200,6 +1192,7 @@
                     match.ASFPerc = row.ASFPerc;
                     match.TotGivenASFAmt = row.TotGivenASFAmt;
 
+                    match.OtherChrgAmt = row.OtherChrgAmt;      // NEW
                     match.VatPerc = row.VatPerc;
                     match.VatAmt = row.VatAmt;
 
@@ -1247,7 +1240,7 @@
                     // ASF
                     ASFPerc: row.ASFPerc,
                     TotGivenASFAmt: row.TotGivenASFAmt,
-
+                    OtherChrgAmt: parseFloat(row.OtherChrgAmt) || 0,     // NEW
                     // VAT
                     VatPerc: row.VatPerc,
                     VatAmt: row.VatAmt,
@@ -1303,16 +1296,12 @@
                             item.TotGivenASFAmt =
                                 item.WOAmt * (item.ASFPerc / 100);
 
+                            item.OtherChrgAmt = parseFloat(item.OtherChrgAmt) || 0;          // NEW
+
                             item.VatPerc = parseFloat(item.VatPerc) || 0;
-
-                            item.VatAmt =
-                                (item.WOAmt + item.TotGivenASFAmt) *
-                                (item.VatPerc / 100);
-
-                            item.TolAmt =
-                                item.WOAmt +
-                                item.TotGivenASFAmt +
-                                item.VatAmt;
+                            var vatBase = item.WOAmt + item.TotGivenASFAmt + item.OtherChrgAmt;   // CHANGED
+                            item.VatAmt = vatBase * (item.VatPerc / 100);
+                            item.TolAmt = vatBase + item.VatAmt;
 
                             // Push fully calculated item
                             $scope.selectedWoItems.push(buildSelectedItem(item));
@@ -1374,6 +1363,7 @@
 
                         r.WOInfoItemList.forEach(function (item) {
                             item.selected = true;
+                            item.OtherChrgAmt = parseFloat(item.OtherChrgAmt) || 0;    // NEW
                             $scope.selectedWoItems.push(buildSelectedItem(item));
                         });
 
@@ -1596,7 +1586,7 @@
                 });
             };
 
-            $scope.SaveDocument = function (WOInfoID) {
+            $scope.SaveDocument = function (WOInfoID, shouldPrint) {
 
                 var fileInput = document.getElementById("FileUpload1");
 

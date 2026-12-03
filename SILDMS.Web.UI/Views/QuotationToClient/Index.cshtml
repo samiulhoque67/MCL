@@ -248,7 +248,7 @@
                    style="width:100%" class="table table-condensed table-bordered table-striped table-hover pnlView">
                 <thead>
                     <tr style="font-size: 15px;">
-                        <th colspan="14" style="text-align: left; color: black; font-weight: 100; font-family: math; background: #ffffff; border: 1px solid #3003eb">
+                        <th colspan="15" style="text-align: left; color: black; font-weight: 100; font-family: math; background: #ffffff; border: 1px solid #3003eb">
                             Item and Service List
                         </th>
                     </tr>
@@ -264,6 +264,7 @@
                         <th style="text-align: left;">Given Quotation Amount</th>
                         <th style="text-align: left;">ASF (%)</th>
                         <th style="text-align: left;">ASF Amount</th>
+                        <th style="text-align: left;">Other Charges</th>
                         <th style="text-align: left;">Vat (%)</th>
                         <th style="text-align: left;">Vat Amount</th>
                         <th style="text-align: left;">Given Total Amount</th>
@@ -312,7 +313,17 @@
                         <!-- ASF amount -->
                         <td ng-show="pagefunction === 'savemode'" style="width: 6%; text-align: right;">{{ (row.TotGivenASFAmt | number:2) || '0.00' }}</td>
                         <td ng-show="pagefunction === 'viewmode' || pagefunction === 'editmode'" style="width: 6%; text-align: right;">{{ (row.TotGivenASFAmt | number:2) || row.ASFAmt }}</td>
-
+                        <!-- Other Charges -->
+                        <td style="width: 6%;">
+                            <input class="form-control" style="width: 100%; height: 18px; font-size: 10px; text-align: right" type="text"
+                                   ng-show="pagefunction === 'savemode' || pagefunction === 'editmode'"
+                                   ng-model="row.GivenOtherChrg"
+                                   ng-change="calculateRowFields(row)"
+                                   ng-blur="validateOtherCharge(row)" />
+                            <input class="form-control" style="width: 100%; height: 18px; font-size: 10px; text-align: right" type="text"
+                                   ng-show="pagefunction === 'viewmode'" ng-readonly="true"
+                                   ng-value="(row.GivenOtherChrg | number:2)" />
+                        </td>
                         <!-- VAT % -->
                         <td style="width: 6%;">
                             <input class="form-control" style="width: 100%; height: 18px; font-size: 10px; text-align: right" type="text"
@@ -881,10 +892,12 @@
             row.givenQutnPrice = parseFloat(row.QutnPrice) || 0;
             row.GivenASFPerc = parseFloat(row.ASFPerc) || 0;
             if ($scope.pagefunction === 'savemode') {
+                row.GivenOtherChrg = '0.00';
                 row.GivenVatPerc = 15;                       // default VAT for a new entry
                 row._initialized = true;
                 $scope.calculateRowFields(row);
-            } else {                                          // view / edit: load DB values
+            } else {
+                row.GivenOtherChrg = (parseFloat(row.OtherChrgAmt) || 0).toFixed(2);// view / edit: load DB values
                 row.GivenVatPerc = parseFloat(row.VatPerc) || 0;
                 row._initialized = true;
                 $scope.recalcOnly(row);
@@ -898,12 +911,16 @@
             row.givenQutnPrice = parseFloat(row.givenQutnPrice) || 0;
             var asfPerc = parseFloat(row.GivenASFPerc) || 0;
             var vatPerc = parseFloat(row.GivenVatPerc) || 0;
+            var otherChrg = parseFloat(row.GivenOtherChrg) || 0;      // NEW
 
             row.givenQutnAmt = row.givenQutnPrice * qty;
             row.TotGivenASFAmt = row.givenQutnAmt * (asfPerc / 100);
-            var basePlusASF = row.givenQutnAmt + row.TotGivenASFAmt;
-            row.TotGivenVatAmt = Math.round(basePlusASF * (vatPerc / 100) * 100) / 100;
-            row.givenTolAmt = parseFloat(row.givenQutnAmt + row.TotGivenASFAmt + row.TotGivenVatAmt).toFixed(2);
+
+            // VAT base = Quotation Amt + ASF Amt + Other Charges
+            var vatBase = row.givenQutnAmt + row.TotGivenASFAmt + otherChrg;
+            row.TotGivenVatAmt = Math.round(vatBase * (vatPerc / 100) * 100) / 100;
+
+            row.givenTolAmt = parseFloat(vatBase + row.TotGivenVatAmt).toFixed(2);
         };
 
         $scope.calculateRowFields = function (row) {
@@ -933,6 +950,7 @@
                     QutnAmt: row.givenQutnAmt,
                     ASFPerc: row.GivenASFPerc,
                     ASFAmt: row.TotGivenASFAmt,
+                    OtherChrgAmt: parseFloat(row.GivenOtherChrg) || 0,      // NEW
                     VatPerc: row.GivenVatPerc,
                     VatAmt: row.TotGivenVatAmt,
                     TolAmt: row.givenTolAmt
@@ -948,6 +966,7 @@
                     existing.QutnAmt = row.givenQutnAmt;
                     existing.ASFPerc = row.GivenASFPerc;
                     existing.ASFAmt = row.TotGivenASFAmt;
+                    existing.OtherChrgAmt = parseFloat(row.GivenOtherChrg) || 0;   // NEW
                     existing.VatPerc = row.GivenVatPerc;
                     existing.VatAmt = row.TotGivenVatAmt;
                     existing.TolAmt = row.givenTolAmt;
@@ -975,6 +994,7 @@
                         QutnAmt: row.givenQutnAmt,
                         ASFPerc: row.GivenASFPerc,
                         ASFAmt: row.TotGivenASFAmt,
+                        OtherChrgAmt: parseFloat(row.GivenOtherChrg) || 0,      // NEW
                         VatPerc: row.GivenVatPerc,
                         VatAmt: row.TotGivenVatAmt,
                         TolAmt: row.givenTolAmt
@@ -1007,6 +1027,14 @@
                 toastr.error("Given Quotation Price must be greater than 0.");
                 row.givenQutnPrice = null;
             }
+        };
+
+        $scope.validateOtherCharge = function (row) {
+            var re = /^[0-9]*\.?[0-9]*$/;
+            var v = String(row.GivenOtherChrg).trim();
+            if (!re.test(v) || v === '' || v === '.') v = 0;
+            row.GivenOtherChrg = (parseFloat(v) || 0).toFixed(2);
+            $scope.calculateRowFields(row);
         };
 
         // ── Confirm & save ────────────────────────────────────────────

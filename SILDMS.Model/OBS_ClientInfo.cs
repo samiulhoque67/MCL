@@ -115,6 +115,7 @@ namespace SILDMS.Model
         public string QutnAmt { get; set; }
         public string ASFPerc { get; set; }
         public string ASFAmt { get; set; }
+        public string OtherChrgAmt { get; set; }
         public string VatPerc { get; set; }
         public string VatAmt { get; set; }
         public string TolAmt { get; set; }
